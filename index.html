@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="bn" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মুহাসাবা - মুসলিম হ্যাবিট ও সুন্নাহ ট্র্যাকার</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Hind Siliguri', 'Inter', 'sans-serif'],
+                        num: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        kahf: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .islamic-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(16, 185, 129, 0.35); border-radius: 9999px; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .tap-effect { transition: transform 0.18s ease; }
+        .tap-effect:active { transform: scale(0.96); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-300 pb-24">
+
+    <!-- Top Header (Kahf Guard Inspired) -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-kahf-600 to-kahf-900 flex items-center justify-center text-white shadow-md shadow-kahf-600/20 shrink-0">
+                    <i class="ph-fill ph-shield-check text-2xl text-gold-400"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-lg font-bold tracking-tight text-kahf-900 dark:text-kahf-100 leading-none">মুহাসাবা</h1>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-kahf-100 dark:bg-kahf-900/70 text-kahf-700 dark:text-kahf-300">অফলাইন</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-x-2 text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                        <span id="gregorian-date">লোড হচ্ছে...</span>
+                        <span>•</span>
+                        <span id="hijri-date" class="text-kahf-700 dark:text-kahf-400 font-medium">হিজরি তারিখ...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Notification Permission Button -->
+                <button onclick="requestNotifPermission()" id="notif-btn" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition relative" title="রিমাইন্ডার নোটিফিকেশন চালু করুন">
+                    <i class="ph-fill ph-bell text-lg"></i>
+                    <span id="notif-dot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-gold-500"></span>
+                </button>
+                <!-- Library Button -->
+                <button onclick="openLibraryModal()" class="px-2.5 py-2 rounded-xl bg-kahf-50 hover:bg-kahf-100 dark:bg-kahf-900/40 dark:hover:bg-kahf-900/60 text-kahf-700 dark:text-kahf-300 transition flex items-center gap-1 text-xs sm:text-sm font-semibold">
+                    <i class="ph-bold ph-books text-base"></i>
+                    <span class="hidden sm:inline">আমল লাইব্রেরি</span>
+                </button>
+                <!-- Add Custom Habit / Category / Task -->
+                <button onclick="openCreateModal()" class="px-2.5 py-2 rounded-xl bg-kahf-600 hover:bg-kahf-700 text-white shadow-sm transition flex items-center gap-1 text-xs sm:text-sm font-semibold">
+                    <i class="ph-bold ph-plus text-base"></i>
+                    <span class="hidden sm:inline">নতুন যোগ</span>
+                </button>
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" id="theme-btn" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="থিম পরিবর্তন">
+                    <i class="ph-fill ph-moon text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-4xl mx-auto px-4 pt-4 space-y-5">
+
+        <!-- VIEW 1: TODAY / TRACKER VIEW -->
+        <div id="view-tracker" class="space-y-5">
+            <!-- Hero Kahf Shield Dashboard -->
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-kahf-800 via-kahf-900 to-kahf-950 text-white p-5 sm:p-6 shadow-xl shadow-kahf-900/15 islamic-pattern">
+                <div class="absolute -right-12 -top-12 w-48 h-48 bg-kahf-500/20 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -left-12 -bottom-12 w-44 h-44 bg-gold-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                    <div class="space-y-2 max-w-lg">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 text-xs font-medium text-gold-400">
+                            <i class="ph-fill ph-shield-star"></i>
+                            <span>আত্ম-পর্যালোচনা ও আমল সুরক্ষা</span>
+                        </div>
+                        <h2 id="daily-hadith-text" class="text-base sm:text-lg font-semibold leading-relaxed text-white">
+                            "তোমরা নিজেদের হিসাব নিজেরাই গ্রহণ করো, তোমাদের হিসাব নেওয়ার পূর্বেই।"
+                        </h2>
+                        <p id="daily-hadith-ref" class="text-xs text-kahf-200">— উমর ইবনুল খাত্তাব (রা.) | তিরমিযী</p>
+                    </div>
+
+                    <!-- Circular Progress & Overall Streak -->
+                    <div class="flex items-center gap-4 bg-white/10 backdrop-blur-md p-3.5 rounded-2xl border border-white/10 self-start md:self-center">
+                        <div class="relative w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center shrink-0">
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                                <path class="text-white/15" stroke-width="3.5" stroke="currentColor" fill="none"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path id="progress-ring" class="text-gold-400 transition-all duration-500 ease-out" stroke-dasharray="0, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            </svg>
+                            <span id="progress-percent" class="font-num text-sm sm:text-base font-bold text-white absolute">0%</span>
+                        </div>
+                        <div class="space-y-0.5">
+                            <p class="text-xs text-kahf-200" id="selected-date-label">আজকের অগ্রগতি</p>
+                            <p class="font-num text-lg sm:text-xl font-bold text-white"><span id="completed-count">0</span> / <span id="total-count">0</span></p>
+                            <div class="flex items-center gap-1 text-xs text-gold-400 font-medium">
+                                <i class="ph-fill ph-fire"></i>
+                                <span id="global-streak">স্ট্রিক: ০ দিন</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7-Day Quick Date Strip -->
+                <div class="relative z-10 mt-5 pt-4 border-t border-white/10">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs text-kahf-200">তারিখ পরিবর্তন করুন:</span>
+                        <button onclick="jumpToToday()" class="text-xs text-gold-400 hover:underline font-medium">আজকের দিনে ফিরুন</button>
+                    </div>
+                    <div id="date-strip" class="grid grid-cols-7 gap-1.5">
+                        <!-- 7 days injected via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Temporary Time-bound Tasks & Reminders Banner (if any active) -->
+            <section id="temp-tasks-section" class="bg-white dark:bg-slate-900 rounded-2xl border border-indigo-200/80 dark:border-indigo-900/50 p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                            <i class="ph-fill ph-hourglass-high text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm text-slate-800 dark:text-slate-100">নির্দিষ্ট সময়ের কাজ ও রিমাইন্ডার</h3>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400">সময় শেষ হলে স্বয়ংক্রিয়ভাবে তালিকা থেকে সরে যাবে</p>
+                        </div>
+                    </div>
+                    <button onclick="openCreateModal('task')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 transition">
+                        + কাজ যোগ
+                    </button>
+                </div>
+                <div id="temp-tasks-list" class="space-y-2">
+                    <!-- Temp tasks injected via JS -->
+                </div>
+            </section>
+
+            <!-- Jumuah Special Section (Only visible/active on Friday!) -->
+            <section id="jumuah-section" class="hidden rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/40 dark:to-orange-950/30 border border-amber-300/80 dark:border-amber-700/50 p-5 shadow-sm">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm shrink-0">
+                            <i class="ph-fill ph-mosque text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-amber-950 dark:text-amber-200 text-base">জুমার দিনের বিশেষ সুন্নাহ চেকলিস্ট</h3>
+                            <p class="text-xs text-amber-800/80 dark:text-amber-300/80">আজ পবিত্র জুমাবার! বিশেষ আমলগুলো সম্পন্ন করুন</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500 text-white">শুক্রবার স্পেশাল</span>
+                </div>
+                <div id="jumuah-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <!-- Jumuah checklist injected via JS -->
+                </div>
+            </section>
+
+            <!-- Category Filter Pills -->
+            <section class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="category-filter-bar">
+                <!-- Category pills injected via JS -->
+            </section>
+
+            <!-- Active Habits Grouped by Category -->
+            <section id="active-habits-container" class="space-y-5">
+                <!-- Categorized Habit Cards injected via JS -->
+            </section>
+        </div>
+
+        <!-- VIEW 2: CALENDAR & EVENTS VIEW -->
+        <div id="view-calendar" class="hidden space-y-5">
+            <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 id="cal-month-title" class="text-lg font-bold text-slate-900 dark:text-white">মাস ও বছর</h2>
+                        <p id="cal-hijri-month" class="text-xs text-kahf-600 dark:text-kahf-400 font-medium">হিজরি মাস</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="changeCalMonth(-1)" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition"><i class="ph-bold ph-caret-left"></i></button>
+                        <button onclick="changeCalMonth(1)" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 transition"><i class="ph-bold ph-caret-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Weekday Headers -->
+                <div class="grid grid-cols-7 text-center text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">
+                    <div>রবি</div><div>সোম</div><div>মঙ্গল</div><div>বুধ</div><div>বৃহঃ</div><div class="text-amber-600">শুক্র</div><div>শনি</div>
+                </div>
+                <!-- Calendar Days Grid -->
+                <div id="calendar-grid" class="grid grid-cols-7 gap-1.5">
+                    <!-- Calendar days injected via JS -->
+                </div>
+            </section>
+
+            <!-- Selected Date Events & Tasks -->
+            <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h3 class="font-bold text-slate-800 dark:text-white" id="cal-selected-date-title">নির্বাচিত তারিখের ইভেন্ট ও কাজ</h3>
+                        <p class="text-xs text-slate-500" id="cal-selected-hijri">হিজরি তারিখ</p>
+                    </div>
+                    <button onclick="openCreateModal('task')" class="px-3 py-1.5 rounded-xl bg-kahf-600 text-white text-xs font-semibold hover:bg-kahf-700 transition">
+                        + ইভেন্ট / অ্যালার্ম যোগ
+                    </button>
+                </div>
+                <div id="cal-events-list" class="space-y-2.5">
+                    <!-- Events for selected date -->
+                </div>
+            </section>
+        </div>
+
+        <!-- VIEW 3: DETAILED ANALYTICS & REPORTS VIEW -->
+        <div id="view-reports" class="hidden space-y-5">
+            <!-- Report Period Selector -->
+            <div class="bg-white dark:bg-slate-900 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 grid grid-cols-4 gap-1">
+                <button onclick="setReportPeriod('daily')" data-period="daily" class="rep-tab py-2 rounded-xl text-xs sm:text-sm font-bold bg-kahf-600 text-white transition">দৈনিক</button>
+                <button onclick="setReportPeriod('weekly')" data-period="weekly" class="rep-tab py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">সাপ্তাহিক</button>
+                <button onclick="setReportPeriod('monthly')" data-period="monthly" class="rep-tab py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">মাসিক</button>
+                <button onclick="setReportPeriod('yearly')" data-period="yearly" class="rep-tab py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">বাৎসরিক</button>
+            </div>
+
+            <!-- Overall Summary Cards -->
+            <div id="report-summary-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <!-- Summary stats injected via JS -->
+            </div>
+
+            <!-- Special Dedicated Report: দৈনন্দিন শৃঙ্খলা ও সুন্নাহ জীবনযাপন -->
+            <section class="rounded-3xl bg-gradient-to-br from-emerald-900 to-kahf-950 text-white p-5 sm:p-6 shadow-lg border border-kahf-700/50">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gold-400/20 text-gold-400 flex items-center justify-center shrink-0">
+                            <i class="ph-fill ph-crown text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-[11px] uppercase tracking-wider text-gold-400 font-semibold">বিশেষ সুন্নাহ মূল্যায়ন</span>
+                            <h3 class="text-base sm:text-lg font-bold">দৈনন্দিন শৃঙ্খলা ও সুন্নাহ জীবনযাপন রিপোর্ট</h3>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span id="sunnah-report-percent" class="font-num text-2xl font-bold text-gold-400">0%</span>
+                        <p id="sunnah-report-streak" class="text-xs text-kahf-200">স্ট্রিক: ০ দিন</p>
+                    </div>
+                </div>
+                <div class="w-full bg-white/10 h-2.5 rounded-full overflow-hidden mb-4">
+                    <div id="sunnah-report-bar" class="bg-gold-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+                <div id="sunnah-habits-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    <!-- Breakdown of each sunnah habit -->
+                </div>
+            </section>
+
+            <!-- Category-wise Report & Streaks -->
+            <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm space-y-4">
+                <h3 class="font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                    <i class="ph-fill ph-folders text-kahf-600 text-xl"></i>
+                    <span>বিভাগভিত্তিক রিপোর্ট ও স্ট্রিক</span>
+                </h3>
+                <div id="category-reports-list" class="space-y-3.5">
+                    <!-- Category bars & streaks -->
+                </div>
+            </section>
+
+            <!-- Individual Habit Streaks & Completion Report -->
+            <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm space-y-4">
+                <h3 class="font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                    <i class="ph-fill ph-list-checks text-kahf-600 text-xl"></i>
+                    <span>প্রতিটি অভ্যাসের আলাদা রিপোর্ট ও স্ট্রিক</span>
+                </h3>
+                <div id="habit-reports-list" class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <!-- Individual habit stats -->
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Mobile App Experience) -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 py-2 grid grid-cols-4 gap-1">
+            <button onclick="switchTab('tracker')" id="nav-tracker" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-kahf-600 dark:text-kahf-400 font-bold">
+                <i class="ph-fill ph-check-square-offset text-xl"></i>
+                <span class="text-[11px] mt-0.5">আজকের আমল</span>
+            </button>
+            <button onclick="openLibraryModal()" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-kahf-600">
+                <i class="ph-fill ph-books text-xl"></i>
+                <span class="text-[11px] mt-0.5">আমল বাছাই</span>
+            </button>
+            <button onclick="switchTab('calendar')" id="nav-calendar" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-kahf-600">
+                <i class="ph-fill ph-calendar-blank text-xl"></i>
+                <span class="text-[11px] mt-0.5">ক্যালেন্ডার</span>
+            </button>
+            <button onclick="switchTab('reports')" id="nav-reports" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-kahf-600">
+                <i class="ph-fill ph-chart-bar text-xl"></i>
+                <span class="text-[11px] mt-0.5">রিপোর্ট</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MODAL 1: HABIT LIBRARY (Choose from Predefined Categories & Habits) -->
+    <div id="library-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-3 sm:p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-kahf-50/50 dark:bg-slate-800/50">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">ইসলামিক আমল ও অভ্যাস লাইব্রেরি</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">আপনার পছন্দের বিভাগ থেকে অভ্যাসগুলো তালিকায় যুক্ত বা বাদ দিন</p>
+                </div>
+                <button onclick="closeLibraryModal()" class="p-2 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-300">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Library Category Tabs -->
+            <div id="lib-cat-tabs" class="px-5 py-2.5 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Library Habits List -->
+            <div id="lib-habits-list" class="p-5 overflow-y-auto space-y-3 flex-1">
+                <!-- Injected via JS -->
+            </div>
+
+            <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex items-center justify-between">
+                <button onclick="closeLibraryModal(); openCreateModal('habit');" class="text-xs sm:text-sm font-semibold text-kahf-600 dark:text-kahf-400 hover:underline">
+                    + নিজের মতো নতুন অভ্যাস তৈরি করুন
+                </button>
+                <button onclick="closeLibraryModal()" class="px-5 py-2 rounded-xl bg-kahf-600 text-white text-sm font-semibold hover:bg-kahf-700">
+                    সম্পন্ন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: CREATE CUSTOM HABIT / CATEGORY / TEMPORARY TASK -->
+    <div id="create-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">নতুন কিছু যুক্ত করুন</h3>
+                <button onclick="closeCreateModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Mode Switcher Tabs -->
+            <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 mb-4">
+                <button type="button" onclick="setCreateMode('habit')" id="cm-tab-habit" class="py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-kahf-600 shadow-sm">নতুন অভ্যাস</button>
+                <button type="button" onclick="setCreateMode('category')" id="cm-tab-category" class="py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300">নতুন বিভাগ</button>
+                <button type="button" onclick="setCreateMode('task')" id="cm-tab-task" class="py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300">অস্থায়ী টাস্ক/অ্যালার্ম</button>
+            </div>
+
+            <!-- FORM A: Custom Habit -->
+            <form id="form-habit" onsubmit="saveCustomHabit(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">অভ্যাসের নাম *</label>
+                    <input type="text" id="ch-title" required placeholder="যেমন: প্রতিদিন ১টি হাদিস মুখস্থ করা" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-kahf-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">বিভাগ নির্বাচন করুন *</label>
+                    <select id="ch-category" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-kahf-500">
+                        <!-- Categories populated dynamically -->
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">অনুপ্রেরণামূলক হাদিস বা কুরআনের বাণী (ঐচ্ছিক)</label>
+                    <textarea id="ch-hadith" rows="2" placeholder="যেমন: রাসূল (সা.) বলেছেন, উত্তম আমল হলো যা নিয়মিত করা হয় (সহিহ বুখারি)" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-kahf-500"></textarea>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-kahf-600 hover:bg-kahf-700 text-white font-semibold text-sm shadow-md">অভ্যাস যুক্ত করুন</button>
+            </form>
+
+            <!-- FORM B: Custom Category -->
+            <form id="form-category" onsubmit="saveCustomCategory(event)" class="hidden space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">নতুন বিভাগের নাম *</label>
+                    <input type="text" id="cc-name" required placeholder="যেমন: রমজান প্রস্তুতি / ব্যবসা ও হালাল উপার্জন" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-kahf-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">আইকন বেছে নিন</label>
+                    <select id="cc-icon" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                        <option value="ph-star">⭐ তারকা (সাধারণ)</option>
+                        <option value="ph-moon-stars">🌙 চাঁদ-তারা (ইবাদত)</option>
+                        <option value="ph-book-bookmark">📖 বই (জ্ঞান ও শিক্ষা)</option>
+                        <option value="ph-heart">💚 হৃদয় (আত্ম-উন্নয়ন)</option>
+                        <option value="ph-briefcase">💼 কর্মক্ষেত্র ও হালাল রিজিক</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-kahf-600 hover:bg-kahf-700 text-white font-semibold text-sm shadow-md">বিভাগ তৈরি করুন</button>
+            </form>
+
+            <!-- FORM C: Temporary Time-bound Task / Event with Alarm -->
+            <form id="form-task" onsubmit="saveTempTask(event)" class="hidden space-y-3.5">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">কাজ বা ইভেন্টের নাম *</label>
+                    <input type="text" id="tt-title" required placeholder="যেমন: আসরের পর ডাক্তারের অ্যাপয়েন্টমেন্ট / সূরা মুলক তিলাওয়াত" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-kahf-500">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">তারিখ *</label>
+                        <input type="date" id="tt-date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">সময় (অ্যালার্ম/মেয়াদ) *</label>
+                        <input type="time" id="tt-time" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
+                    </div>
+                </div>
+                <p class="text-[11px] text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 p-2.5 rounded-xl">
+                    <i class="ph-fill ph-info"></i> নির্ধারিত সময়ে নোটিফিকেশন ও অ্যালার্ম বাজবে এবং সময় শেষ হয়ে গেলে কাজটি স্বয়ংক্রিয়ভাবে তালিকা থেকে মুছে যাবে।
+                </p>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md">অস্থায়ী কাজ ও অ্যালার্ম সেট করুন</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alarm Popup Alert Modal -->
+    <div id="alarm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-md p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-6 text-center border-2 border-gold-400 shadow-2xl space-y-4">
+            <div class="w-16 h-16 rounded-full bg-gold-400/20 text-gold-500 flex items-center justify-center mx-auto animate-bounce">
+                <i class="ph-fill ph-alarm text-4xl"></i>
+            </div>
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-kahf-600 dark:text-kahf-400">মুহাসাবা রিমাইন্ডার</span>
+                <h3 id="alarm-title" class="text-xl font-bold text-slate-900 dark:text-white mt-1">সময় হয়েছে!</h3>
+                <p id="alarm-time-text" class="text-xs text-slate-500 mt-1"></p>
+            </div>
+            <button onclick="dismissAlarm()" class="w-full py-2.5 rounded-xl bg-kahf-600 hover:bg-kahf-700 text-white font-bold text-sm">
+                ঠিক আছে, আলহামদুলিল্লাহ
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-xs sm:text-sm font-medium whitespace-nowrap">
+            <i class="ph-fill ph-check-circle text-kahf-400 dark:text-kahf-600 text-lg"></i>
+            <span id="toast-msg">সম্পন্ন হয়েছে</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. MASTER ISLAMIC HABITS & CATEGORIES DATA
+        // ==========================================
+        const DEFAULT_CATEGORIES = [
+            { id: 'salah', name: 'দৈনিক ৫ ওয়াক্ত নামাজ (জামাত ও আউয়াল ওয়াক্ত)', icon: 'ph-mosque', isDefault: true },
+            { id: 'quran', name: 'কুরআন তিলাওয়াত ও দোয়া', icon: 'ph-book-open-text', isDefault: true },
+            { id: 'dhikr', name: 'মাসনুন জিকির, দোয়া ও তওবা', icon: 'ph-hands-praying', isDefault: true },
+            { id: 'nafl', name: 'নফল ইবাদত', icon: 'ph-moon-stars', isDefault: true },
+            { id: 'guard', name: 'আত্ম-শুদ্ধি ও গুনাহ থেকে হেফাজত', icon: 'ph-shield-check', isDefault: true },
+            { id: 'kindness', name: 'সদয় কাজ', icon: 'ph-hand-heart', isDefault: true },
+            { id: 'productivity', name: 'উৎপাদনশীলতা ও মনোযোগ', icon: 'ph-target', isDefault: true },
+            { id: 'health', name: 'স্বাস্থ্য ও সুস্থতা', icon: 'ph-heartbeat', isDefault: true },
+            { id: 'personal', name: 'ব্যক্তিগত উন্নয়ন', icon: 'ph-trend-up', isDefault: true },
+            { id: 'education', name: 'পড়ালেখা ও শিক্ষা প্রতিষ্ঠান', icon: 'ph-graduation-cap', isDefault: true },
+            { id: 'family', name: 'পরিবার ও সম্পর্ক', icon: 'ph-users-three', isDefault: true },
+            { id: 'sunnah', name: 'দৈনন্দিন শৃঙ্খলা ও সুন্নাহ জীবনযাপন', icon: 'ph-crown', isDefault: true }
+        ];
+
+        // Sub-checklist for every 5 daily prayers
+        const SALAH_SUBTASKS = [
+            { id: 'masjid', label: 'মসজিদে নামাজ পড়েছি' },
+            { id: 'azkar', label: 'নামাজের পরে আযকার পড়া' },
+            { id: 'kursi', label: 'আয়াতুল কুরসি পড়া' },
+            { id: 'dhikr', label: 'যিকির করা (সুবহানাল্লাহ, আলহামদুলিল্লাহ, আল্লাহু আকবার)' }
+        ];
+
+        const MASTER_HABITS_LIBRARY = [
+            // 1. ৫ ওয়াক্ত নামাজ
+            {
+                id: 'salah_fajr', category: 'salah', title: 'ফজর নামাজ',
+                sunnahNote: 'ফজরের ফরজের পূর্বে ২ রাকাত সুন্নাতে মুয়াক্কাদাহ (যা দুনিয়া ও এর মাঝে যা কিছু আছে তার চেয়েও উত্তম)',
+                hadith: '“যে ব্যক্তি ফজরের নামাজ আদায় করল, সে মহান আল্লাহর জিম্মায় চলে গেল।” — সহিহ মুসলিম: ৬৫৭',
+                isSalah: true, defaultActive: true
+            },
+            {
+                id: 'salah_dhuhr', category: 'salah', title: 'যোহর নামাজ',
+                sunnahNote: 'যোহরের ফরজের পূর্বে ৪ রাকাত ও পরে ২ রাকাত সুন্নাতে মুয়াক্কাদাহ (এবং চাইলে পরে আরও ২ রাকাত নফল)',
+                hadith: '“যে ব্যক্তি যোহরের পূর্বে চার রাকাত ও পরে চার রাকাত নামাজের হেফাজত করবে, আল্লাহ তার ওপর জাহান্নামের আগুন হারাম করে দেবেন।” — তিরমিযী: ৪২৮',
+                isSalah: true, defaultActive: true
+            },
+            {
+                id: 'salah_asr', category: 'salah', title: 'আসর নামাজ',
+                sunnahNote: 'আসরের ফরজের পূর্বে ৪ রাকাত সুন্নাতে গাইরে মুয়াক্কাদাহ (নফল)',
+                hadith: '“যে ব্যক্তি দুই শীতল সময়ের (ফজর ও আসর) নামাজ আদায় করবে, সে জান্নাতে প্রবেশ করবে।” — সহিহ বুখারি: ৫৭৪',
+                isSalah: true, defaultActive: true
+            },
+            {
+                id: 'salah_maghrib', category: 'salah', title: 'মাগরিব নামাজ',
+                sunnahNote: 'মাগরিবের ফরজের পরে ২ রাকাত সুন্নাতে মুয়াক্কাদাহ (এবং আওয়াবিন নফল নামাজ)',
+                hadith: '“আমার উম্মত ততদিন কল্যাণের ওপর থাকবে যতদিন তারা মাগরিবের নামাজ তাড়াতাড়ি আদায় করবে।” — আবু দাউদ: ৪১৮',
+                isSalah: true, defaultActive: true
+            },
+            {
+                id: 'salah_isha', category: 'salah', title: 'এশা ও বিতর নামাজ',
+                sunnahNote: 'এশার ফরজের পরে ২ রাকাত সুন্নাতে মুয়াক্কাদাহ এবং ৩ রাকাত বিতর নামাজ',
+                hadith: '“যে ব্যক্তি জামাতের সাথে এশার নামাজ আদায় করল, সে যেন অর্ধেক রাত জেগে ইবাদত করল।” — সহিহ মুসলিম: ৬৫৬',
+                isSalah: true, defaultActive: true
+            },
+
+            // 2. কুরআন তিলাওয়াত ও দোয়া
+            {
+                id: 'q_tilawat', category: 'quran', title: 'কুরআন তিলাওয়াত (অর্থসহ)',
+                hadith: '“তোমরা কুরআন পাঠ করো, কারণ কিয়ামতের দিন তা পাঠকারীর জন্য সুপারিশকারী হিসেবে আসবে।” — সহিহ মুসলিম: ৮০৪',
+                defaultActive: true
+            },
+            {
+                id: 'q_memorize_surah', category: 'quran', title: 'সূরা মুখস্থ করা',
+                hadith: '“যার অন্তরে কুরআনের কোনো অংশ নেই, সে বিরান ঘরের মতো।” — তিরমিযী: ২৯১৩',
+                defaultActive: false
+            },
+            {
+                id: 'q_memorize_dua', category: 'quran', title: 'একটি দোয়া মুখস্থ করা',
+                hadith: '“দোয়াই হলো ইবাদতের মূল।” — তিরমিযী: ৩৩৭১',
+                defaultActive: false
+            },
+
+            // 3. মাসনুন জিকির, দোয়া ও তওবা
+            {
+                id: 'd_istighfar', category: 'dhikr', title: 'ইস্তিগফার পড়া',
+                hadith: '“আল্লাহর কসম! আমি দিনে সত্তরবারেরও বেশি আল্লাহর কাছে ক্ষমা প্রার্থনা ও তওবা করি।” — সহিহ বুখারি: ৬৩০৭',
+                defaultActive: true
+            },
+            {
+                id: 'd_durood', category: 'dhikr', title: 'দুরুদ শরীফ পাঠ',
+                hadith: '“যে ব্যক্তি আমার ওপর একবার দরুদ পাঠ করবে, আল্লাহ তার ওপর দশটি রহমত নাজিল করবেন।” — সহিহ মুসলিম: ৪০৮',
+                defaultActive: true
+            },
+            {
+                id: 'd_morning_azkar', category: 'dhikr', title: 'সকালে আযকার পড়া',
+                hadith: '“হে মুমিনগণ! তোমরা আল্লাহকে অধিক পরিমাণে স্মরণ করো এবং সকাল-সন্ধ্যায় তাঁর পবিত্রতা ঘোষণা করো।” — সূরা আহযাব: ৪১-৪২',
+                defaultActive: true
+            },
+            {
+                id: 'd_evening_azkar', category: 'dhikr', title: 'সন্ধ্যায় আযকার পড়া',
+                hadith: '“যে ব্যক্তি সকাল ও সন্ধ্যায় তিনবার ‘বিসমিল্লাহিল্লাজি লা ইয়াদুররু...’ পাঠ করবে, কোনো কিছুই তার ক্ষতি করতে পারবে না।” — আবু দাউদ: ৫০৮৮',
+                defaultActive: true
+            },
+            {
+                id: 'd_istighfar_300', category: 'dhikr', title: '৩০০ বার আস্তাগফিরুল্লাহ পাঠ',
+                hadith: '“যে ব্যক্তি নিয়মিত ইস্তিগফার করে, আল্লাহ তার প্রতিটি সংকট থেকে উত্তরণের পথ বের করে দেন।” — আবু দাউদ: ১৫১৮',
+                defaultActive: false
+            },
+            {
+                id: 'd_durood_100', category: 'dhikr', title: '১০০ বার দুরুদ শরীফ পাঠ',
+                hadith: '“কিয়ামতের দিন সেই ব্যক্তিই আমার সবচেয়ে নিকটবর্তী হবে, যে আমার ওপর সবচেয়ে বেশি দরুদ পাঠ করে।” — তিরমিযী: ৪৮৪',
+                defaultActive: false
+            },
+            {
+                id: 'd_salat_tawbah', category: 'dhikr', title: 'সালাতুল তওবা আদায় করা',
+                hadith: '“কোনো বান্দা গুনাহ করার পর উত্তমরূপে অজু করে দুই রাকাত নামাজ পড়ে ক্ষমা চাইলে আল্লাহ তাকে ক্ষমা করে দেন।” — আবু দাউদ: ১৫২১',
+                defaultActive: false
+            },
+            {
+                id: 'd_forgiveness', category: 'dhikr', title: 'ক্ষমা প্রার্থনা করা',
+                hadith: '“হে আমার বান্দারা! তোমরা আল্লাহর রহমত থেকে নিরাশ হয়ো না। নিশ্চয়ই আল্লাহ সকল গুনাহ ক্ষমা করে দেবেন।” — সূরা যুমার: ৫৩',
+                defaultActive: false
+            },
+
+            // 4. নফল ইবাদত
+            {
+                id: 'n_tawbah', category: 'nafl', title: 'সালাতুল তওবা আদায়',
+                hadith: '“সব আদম সন্তানই ভুলকারী, আর ভুলকারীদের মধ্যে উত্তম হলো তওবাকারীরা।” — তিরমিযী: ২৪৯৯',
+                defaultActive: false
+            },
+            {
+                id: 'n_istikhara', category: 'nafl', title: 'সালাতুল ইস্তিখারা আদায়',
+                hadith: '“রাসূল (সা.) আমাদেরকে সব বিষয়ে ইস্তিখারা শিক্ষা দিতেন, যেভাবে কুরআনের সূরা শিক্ষা দিতেন।” — সহিহ বুখারি: ১১৬২',
+                defaultActive: false
+            },
+            {
+                id: 'n_tahajjud', category: 'nafl', title: 'তাহাজ্জুদ নামাজ আদায়',
+                hadith: '“ফরজ নামাজের পর সর্বোত্তম নামাজ হলো রাতের (তাহাজ্জুদের) নামাজ।” — সহিহ মুসলিম: ১১৬৩',
+                defaultActive: false
+            },
+            {
+                id: 'n_extra_nafl', category: 'nafl', title: 'অতিরিক্ত নফল নামাজ আদায় (ইশরাক/চাশত/আওয়াবিন)',
+                hadith: '“নফল ইবাদতের মাধ্যমে বান্দা আল্লাহর নৈকট্য অর্জন করতে থাকে, এমনকি আল্লাহ তাকে ভালোবেসে ফেলেন।” — সহিহ বুখারি: ৬৫০২',
+                defaultActive: false
+            },
+            {
+                id: 'n_wird', category: 'nafl', title: 'দৈনিক ওয়ার্দ তিলাওয়াত',
+                hadith: '“যে ব্যক্তি তার রাতের নির্ধারিত ওয়ার্দ না পড়ে ঘুমিয়ে পড়ে এবং ফজর ও যোহরের মাঝে তা পড়ে নেয়, সে যেন রাতেই তা পড়ল।” — সহিহ মুসলিম: ৭৪৭',
+                defaultActive: false
+            },
+
+            // 5. আত্ম-শুদ্ধি ও গুনাহ থেকে হেফাজত
+            {
+                id: 'g_gaze', category: 'guard', title: 'দৃষ্টির হেফাজত',
+                hadith: '“মুমিন পুরুষদের বলুন, তারা যেন তাদের দৃষ্টিকে সংযত রাখে এবং লজ্জাস্থানের হেফাজত করে।” — সূরা নূর: ৩০',
+                defaultActive: true
+            },
+            {
+                id: 'g_mobile', category: 'guard', title: 'মোবাইলে অপ্রয়োজনীয় কন্টেন্ট দেখা থেকে বিরত',
+                hadith: '“নিশ্চয়ই কান, চোখ ও অন্তর—এদের প্রত্যেকটি সম্পর্কে জিজ্ঞাসাবাদ করা হবে।” — সূরা বনী ইসরাঈল: ৩৬',
+                defaultActive: true
+            },
+            {
+                id: 'g_tongue', category: 'guard', title: 'জবানের হেফাজত',
+                hadith: '“যে ব্যক্তি আল্লাহ ও শেষ দিনের প্রতি ঈমান রাখে, সে যেন উত্তম কথা বলে অথবা চুপ থাকে।” — সহিহ বুখারি: ৬০১৮',
+                defaultActive: true
+            },
+            {
+                id: 'g_eye_control', category: 'guard', title: 'চোখকে স্বাধীনতা না দেওয়া',
+                hadith: '“হঠাৎ দৃষ্টি পড়ে গেলে সাথে সাথে দৃষ্টি ফিরিয়ে নাও, দ্বিতীয়বার তাকিও না।” — সহিহ মুসলিম: ২১৫৯',
+                defaultActive: false
+            },
+            {
+                id: 'g_no_lie', category: 'guard', title: 'মিথ্যা না বলা',
+                hadith: '“সত্যবাদিতা পুণ্যের দিকে নিয়ে যায় এবং পুণ্য জান্নাতের দিকে নিয়ে যায়। আর মিথ্যা পাপাচার ও জাহান্নামের দিকে নিয়ে যায়।” — সহিহ বুখারি: ৬০৯৪',
+                defaultActive: true
+            },
+            {
+                id: 'g_anger', category: 'guard', title: 'রাগ নিয়ন্ত্রণ',
+                hadith: '“প্রকৃত বীর সে নয় যে কুস্তিতে অন্যকে হারিয়ে দেয়, বরং প্রকৃত বীর সে-ই যে রাগের সময় নিজেকে নিয়ন্ত্রণ করে।” — সহিহ বুখারি: ৬১১৪',
+                defaultActive: false
+            },
+            {
+                id: 'g_humble', category: 'guard', title: 'শান্ত ও বিনয়ী থাকা',
+                hadith: '“যে ব্যক্তি আল্লাহর সন্তুষ্টির জন্য বিনয়ী হয়, আল্লাহ তার মর্যাদা বুলন্দ করে দেন।” — সহিহ মুসলিম: ২৫৮৮',
+                defaultActive: false
+            },
+            {
+                id: 'g_dua_others', category: 'guard', title: 'অন্যদের জন্য দোয়া করা',
+                hadith: '“কোনো মুসলিম তার অনুপস্থিত ভাইয়ের জন্য দোয়া করলে ফেরেশতা বলেন, আমিন এবং তোমার জন্যও অনুরূপ হোক।” — সহিহ মুসলিম: ২৭৩২',
+                defaultActive: false
+            },
+            {
+                id: 'g_gratitude', category: 'guard', title: 'কৃতজ্ঞতা প্রকাশ করা',
+                hadith: '“যদি তোমরা কৃতজ্ঞতা প্রকাশ করো, তবে আমি অবশ্যই তোমাদের নিয়ামত বাড়িয়ে দেব।” — সূরা ইবরাহীম: ৭',
+                defaultActive: false
+            },
+
+            // 6. সদয় কাজ
+            {
+                id: 'k_smile', category: 'kindness', title: 'কাউকে হাসানো / হাসিমুখে কথা বলা',
+                hadith: '“তোমার ভাইয়ের মুখের দিকে তাকিয়ে মুচকি হাসাও একটি সদকা।” — তিরমিযী: ১৯৫৬',
+                defaultActive: false
+            },
+            {
+                id: 'k_charity', category: 'kindness', title: 'দান করুন (সদকা)',
+                hadith: '“পানি যেমন আগুন নিভিয়ে দেয়, সদকা তেমনি গুনাহ মিটিয়ে দেয়।” — তিরমিযী: ৬১৪',
+                defaultActive: false
+            },
+            {
+                id: 'k_housework', category: 'kindness', title: 'ঘরের কাজে সাহায্য করুন',
+                hadith: '“রাসূল (সা.) ঘরে অবস্থানকালে পরিবারের কাজে সাহায্য করতেন।” — সহিহ বুখারি: ৬৭৬',
+                defaultActive: false
+            },
+            {
+                id: 'k_help_people', category: 'kindness', title: 'মানুষকে সাহায্য করুন',
+                hadith: '“বান্দা যতক্ষণ তার ভাইয়ের সাহায্যে নিয়োজিত থাকে, আল্লাহ ততক্ষণ তার সাহায্যে থাকেন।” — সহিহ মুসলিম: ২৬৯৯',
+                defaultActive: false
+            },
+            {
+                id: 'k_road', category: 'kindness', title: 'রাস্তা থেকে ক্ষতিকর কিছু সরান',
+                hadith: '“রাস্তা থেকে কষ্টদায়ক বস্তু সরিয়ে দেওয়া ঈমানের একটি শাখা।” — সহিহ মুসলিম: ৩৫',
+                defaultActive: false
+            },
+            {
+                id: 'k_elders', category: 'kindness', title: 'বড়দের খোঁজ নিন ও সম্মান করুন',
+                hadith: '“যে আমাদের ছোটদের স্নেহ করে না এবং বড়দের সম্মান করে না, সে আমাদের দলভুক্ত নয়।” — তিরমিযী: ১৯১৯',
+                defaultActive: false
+            },
+            {
+                id: 'k_salam', category: 'kindness', title: 'আগে সালাম দিন',
+                hadith: '“মানুষের মধ্যে আল্লাহর নিকট সবচেয়ে উত্তম সেই ব্যক্তি, যে প্রথমে সালাম দেয়।” — আবু দাউদ: ৫১৯৭',
+                defaultActive: true
+            },
+            {
+                id: 'k_tree', category: 'kindness', title: 'গাছ লাগান ও যত্ন নিন',
+                hadith: '“কোনো মুসলিম যদি গাছ লাগায় এবং তা থেকে কোনো মানুষ বা পাখি খায়, তবে তা তার জন্য সদকা হিসেবে গণ্য হবে।” — সহিহ বুখারি: ২৩২০',
+                defaultActive: false
+            },
+            {
+                id: 'k_animals', category: 'kindness', title: 'পশুপাখিদের সাথে ভালো ব্যবহার করুন, খাবার দিন',
+                hadith: '“প্রত্যেক প্রাণীর প্রতি দয়া প্রদর্শনে সওয়াব রয়েছে।” — সহিহ বুখারি: ২৪৬৬',
+                defaultActive: false
+            },
+
+            // 7. উৎপাদনশীলতা ও মনোযোগ
+            {
+                id: 'p_plan', category: 'productivity', title: 'আগামীকালের পরিকল্পনা আজই করুন',
+                hadith: '“হে মুমিনগণ! তোমরা আল্লাহকে ভয় করো এবং প্রত্যেকেই চিন্তা করে দেখুক আগামীকালের জন্য সে কী অগ্রিম পাঠিয়েছে।” — সূরা হাশর: ১৮',
+                defaultActive: false
+            },
+            {
+                id: 'p_deepwork', category: 'productivity', title: '৩০ মিনিট গভীর মনোযোগে কাজ করুন',
+                hadith: '“আল্লাহ ভালোবাসেন যে, তোমাদের কেউ যখন কোনো কাজ করে তখন সে যেন তা নিখুঁত ও মজবুতভাবে করে।” — বায়হাকী',
+                defaultActive: false
+            },
+            {
+                id: 'p_distraction', category: 'productivity', title: 'ফোনের বিক্ষেপ কমান',
+                hadith: '“একজন ব্যক্তির ইসলামের সৌন্দর্য হলো অনর্থক বিষয়াবলি ত্যাগ করা।” — তিরমিযী: ২৩১৭',
+                defaultActive: false
+            },
+            {
+                id: 'p_read_books', category: 'productivity', title: 'হাদীস ও অন্যান্য উপকারী বই পড়ুন',
+                hadith: '“পড়ো তোমার প্রভুর নামে, যিনি সৃষ্টি করেছেন।” — সূরা আলাক: ১',
+                defaultActive: false
+            },
+            {
+                id: 'p_priority', category: 'productivity', title: 'অগ্রাধিকার ভিত্তিতে কাজ সম্পন্ন করুন',
+                hadith: '“দুটি নিয়ামতের ব্যাপারে অধিকাংশ মানুষ ধোঁকায় পড়ে আছে: সুস্থতা ও অবসর সময়।” — সহিহ বুখারি: ৬৪১২',
+                defaultActive: false
+            },
+            {
+                id: 'p_review', category: 'productivity', title: 'দৈনিক অগ্রগতি পর্যালোচনা করুন (মুহাসাবা)',
+                hadith: '“বুদ্ধিমান সেই ব্যক্তি, যে নিজের নফসকে নিয়ন্ত্রণ করে এবং মৃত্যুর পরবর্তী জীবনের জন্য আমল করে।” — তিরমিযী: ২৪৫৯',
+                defaultActive: false
+            },
+            {
+                id: 'p_break', category: 'productivity', title: 'উৎপাদনশীলতা বিরতি নিন',
+                hadith: '“তোমার ওপর তোমার শরীরেরও হক রয়েছে।” — সহিহ বুখারি: ৫১৯৯',
+                defaultActive: false
+            },
+            {
+                id: 'p_confidence', category: 'productivity', title: 'নিজের ওপর বিশ্বাস ও আল্লাহর ওপর তাওয়াক্কুল রাখুন',
+                hadith: '“যে ব্যক্তি আল্লাহর ওপর ভরসা করে, আল্লাহ তার জন্য যথেষ্ট হয়ে যান।” — সূরা তালাক: ৩',
+                defaultActive: false
+            },
+            {
+                id: 'p_overthinking', category: 'productivity', title: 'অতিরিক্ত অতীত ও ভবিষ্যৎ নিয়ে ভাবনা কম করুন',
+                hadith: '“যা তোমার উপকারে আসবে তার প্রতি আগ্রহী হও, আল্লাহর সাহায্য চাও এবং হতাশ হয়ো না।” — সহিহ মুসলিম: ২৬৬৪',
+                defaultActive: false
+            },
+
+            // 8. স্বাস্থ্য ও সুস্থতা
+            {
+                id: 'h_exercise', category: 'health', title: 'সকালে ব্যায়াম করুন',
+                hadith: '“দুর্বল মুমিনের চেয়ে শক্তিশালী মুমিন আল্লাহর কাছে অধিক উত্তম ও প্রিয়।” — সহিহ মুসলিম: ২৬৬৪',
+                defaultActive: false
+            },
+            {
+                id: 'h_water', category: 'health', title: 'পর্যাপ্ত পানি পান করুন',
+                hadith: '“আর আমি প্রাণবান সমস্ত কিছু সৃষ্টি করেছি পানি থেকে।” — সূরা আম্বিয়া: ৩০',
+                defaultActive: false
+            },
+            {
+                id: 'h_healthy_food', category: 'health', title: 'স্বাস্থ্যকর ও হালাল খাবার খান',
+                hadith: '“হে মানবজাতি! পৃথিবীতে যা কিছু হালাল ও পবিত্র তা আহার করো।” — সূরা বাকারা: ১৬৮',
+                defaultActive: false
+            },
+            {
+                id: 'h_no_junk', category: 'health', title: 'কোমল পানীয় ও ভাজাপোড়া থেকে বিরত থাকুন',
+                hadith: '“আদম সন্তান পেটের চেয়ে নিকৃষ্ট কোনো পাত্র পূর্ণ করে না। কোমর সোজা রাখার মতো কয়েক লোকমাই তার জন্য যথেষ্ট।” — তিরমিযী: ২৩৮০',
+                defaultActive: false
+            },
+            {
+                id: 'h_nature_walk', category: 'health', title: 'প্রকৃতির সাথে ছোটো হাঁটতে বের হোন',
+                hadith: '“নিশ্চয়ই আসমান ও জমিনের সৃষ্টিতে এবং রাত ও দিনের পরিবর্তনে জ্ঞানীদের জন্য নিদর্শন রয়েছে।” — সূরা আলে ইমরান: ১৯০',
+                defaultActive: false
+            },
+            {
+                id: 'h_trees_talk', category: 'health', title: 'গাছপালা ও প্রকৃতির সৌন্দর্য অনুভব করুন',
+                hadith: '“সাত আসমান, জমিন এবং এগুলোর মাঝে যা কিছু আছে সবই আল্লাহর তাসবীহ পাঠ করে।” — সূরা বনী ইসরাঈল: ৪৪',
+                defaultActive: false
+            },
+            {
+                id: 'h_early_sleep', category: 'health', title: 'তাড়াতাড়ি ঘুমান',
+                hadith: '“রাসূল (সা.) এশার নামাজের পূর্বে ঘুমানো এবং এশার পর অহেতুক গল্পগুজব করা অপছন্দ করতেন।” — সহিহ বুখারি: ৫৬৮',
+                defaultActive: false
+            },
+            {
+                id: 'h_posture', category: 'health', title: 'সঠিক ভঙ্গি (Posture) বজায় রাখুন',
+                hadith: '“আল্লাহ তোমাদের শরীর ও আকৃতির দিকে দেখেন না, বরং তোমাদের অন্তর ও আমলের দিকে দেখেন।” — সহিহ মুসলিম: ২৫৬৪',
+                defaultActive: false
+            },
+
+            // 9. ব্যক্তিগত উন্নয়ন
+            {
+                id: 'pd_offline', category: 'personal', title: 'ডিভাইস ছাড়া বাইরে যান',
+                hadith: '“অবসর সময়ে আল্লাহর ইবাদত ও চিন্তায় মগ্ন হও।” — সূরা ইনশিরাহ: ৭',
+                defaultActive: false
+            },
+            {
+                id: 'pd_learn', category: 'personal', title: 'নতুন কিছু শিখুন',
+                hadith: '“হে আমার রব! আমার জ্ঞান বৃদ্ধি করে দিন।” — সূরা ত্বা-হা: ১১৪',
+                defaultActive: false
+            },
+            {
+                id: 'pd_good_books', category: 'personal', title: 'উপকারী বই পড়ুন',
+                hadith: '“জ্ঞান অর্জন করা প্রত্যেক মুসলিমের ওপর ফরজ।” — ইবনে মাজাহ: ২২৪',
+                defaultActive: false
+            },
+            {
+                id: 'pd_hadith', category: 'personal', title: 'হাদীস পড়ুন',
+                hadith: '“আল্লাহ সেই ব্যক্তির চেহারা উজ্জ্বল করুন, যে আমার কথা শুনেছে, মুখস্থ করেছে এবং অন্যের কাছে পৌঁছে দিয়েছে।” — তিরমিযী: ২৬৫৮',
+                defaultActive: false
+            },
+            {
+                id: 'pd_masjid_sit', category: 'personal', title: 'মসজিদে কিছুটা সময় বসে থাকুন',
+                hadith: '“নামাজের অপেক্ষায় যে ব্যক্তি মসজিদে বসে থাকে, ফেরেশতারা তার জন্য ক্ষমা ও রহমতের দোয়া করতে থাকেন।” — সহিহ বুখারি: ৪৪৫',
+                defaultActive: false
+            },
+            {
+                id: 'pd_skill', category: 'personal', title: 'দক্ষতা অনুশীলন করুন',
+                hadith: '“নিজ হাতের উপার্জিত খাদ্যের চেয়ে উত্তম খাদ্য আর কেউ কখনো খায়নি।” — সহিহ বুখারি: ২০৭২',
+                defaultActive: false
+            },
+            {
+                id: 'pd_journal', category: 'personal', title: 'চিন্তাধারা লিখে রাখুন',
+                hadith: '“শপথ কলমের এবং তারা যা লিপিবদ্ধ করে তার।” — সূরা কলাম: ১',
+                defaultActive: false
+            },
+            {
+                id: 'pd_workspace', category: 'personal', title: 'কর্মক্ষেত্র গুছিয়ে রাখুন',
+                hadith: '“পবিত্রতা ও পরিচ্ছন্নতা ঈমানের অর্ধেক।” — সহিহ মুসলিম: ২২৩',
+                defaultActive: false
+            },
+            {
+                id: 'pd_goals', category: 'personal', title: 'লক্ষ্য নির্ধারণ করুন',
+                hadith: '“প্রত্যেক কাজ নিয়তের ওপর নির্ভরশীল।” — সহিহ বুখারি: ১',
+                defaultActive: false
+            },
+
+            // 10. পড়ালেখা ও শিক্ষা প্রতিষ্ঠান
+            {
+                id: 'ed_ontime', category: 'education', title: 'সময়মতো শিক্ষা প্রতিষ্ঠানে যাওয়া',
+                hadith: '“যে ব্যক্তি জ্ঞান অর্জনের উদ্দেশ্যে কোনো পথ অবলম্বন করে, আল্লাহ তার জন্য জান্নাতের পথ সহজ করে দেন।” — সহিহ মুসলিম: ২৬৯৯',
+                defaultActive: false
+            },
+            {
+                id: 'ed_teacher', category: 'education', title: 'শিক্ষককে সম্মান করুন',
+                hadith: '“তোমরা জ্ঞান অর্জন করো এবং জ্ঞানের জন্য প্রশান্তি ও গাম্ভীর্য অর্জন করো, আর যার কাছ থেকে জ্ঞান শেখো তার প্রতি বিনয়ী হও।” — তাবারানী',
+                defaultActive: false
+            },
+            {
+                id: 'ed_clean_class', category: 'education', title: 'শ্রেণিকক্ষ পরিষ্কার রাখুন',
+                hadith: '“নিশ্চয়ই আল্লাহ পবিত্র এবং তিনি পবিত্রতা ও পরিচ্ছন্নতা পছন্দ করেন।” — তিরমিযী: ২৭৯৯',
+                defaultActive: false
+            },
+            {
+                id: 'ed_classmates', category: 'education', title: 'সহপাঠীর সাথে ভালো ব্যবহার করুন, সম্মান করুন ও খোঁজ রাখুন',
+                hadith: '“তোমাদের মধ্যে সর্বোত্তম সেই ব্যক্তি, যার চরিত্র সবচেয়ে সুন্দর।” — সহিহ বুখারি: ৩৫৫৯',
+                defaultActive: false
+            },
+            {
+                id: 'ed_focus', category: 'education', title: 'ক্লাসে মনোযোগী হোন',
+                hadith: '“উপকারী জ্ঞানের জন্য আল্লাহর কাছে প্রার্থনা করো।” — ইবনে মাজাহ: ৩৮৪৩',
+                defaultActive: false
+            },
+
+            // 11. পরিবার ও সম্পর্ক
+            {
+                id: 'fm_time', category: 'family', title: 'পরিবারের সাথে সময় কাটান',
+                hadith: '“তোমাদের মধ্যে সেই ব্যক্তিই সর্বোত্তম, যে তার পরিবারের কাছে উত্তম।” — তিরমিযী: ৩৮৯৫',
+                defaultActive: false
+            },
+            {
+                id: 'fm_help', category: 'family', title: 'পরিবারের কাজে সাহায্য করুন',
+                hadith: '“আযান শুনলে রাসূল (সা.) পরিবারের কাজ রেখে নামাজে চলে যেতেন, এর আগ পর্যন্ত পরিবারের সেবায় নিয়োজিত থাকতেন।” — সহিহ বুখারি: ৬৭৬',
+                defaultActive: false
+            },
+            {
+                id: 'fm_dua', category: 'family', title: 'মা-বাবা ও পরিবারের জন্য দোয়া করুন',
+                hadith: '“হে আমার রব! তাদের উভয়ের প্রতি দয়া করুন, যেভাবে শৈশবে তারা আমাকে লালন-পালন করেছেন।” — সূরা বনী ইসরাঈল: ২৪',
+                defaultActive: false
+            },
+            {
+                id: 'fm_peace', category: 'family', title: 'শান্তিপূর্ণ মীমাংসা ও সুসম্পর্ক বজায় রাখুন',
+                hadith: '“যে ব্যক্তি চায় তার রিজিক প্রশস্ত হোক এবং আয়ু বৃদ্ধি পাক, সে যেন আত্মীয়তার সম্পর্ক বজায় রাখে।” — সহিহ বুখারি: ৫৯৮৬',
+                defaultActive: false
+            },
+
+            // 12. দৈনন্দিন শৃঙ্খলা ও সুন্নাহ জীবনযাপন (Special Report Category)
+            {
+                id: 'sn_wake_dua', category: 'sunnah', title: 'ঘুম থেকে উঠে দোয়া পড়া: "আলহামদুলিল্লাহিল্লাজি আহইয়ানা বা\'দা মা আমাতানা ওয়া ইলাইহিন নুশুর"',
+                hadith: 'সহিহ বুখারি: ৬৩১৪',
+                defaultActive: true
+            },
+            {
+                id: 'sn_miswak', category: 'sunnah', title: 'মিসওয়াক করা',
+                hadith: '“মিসওয়াক মুখের পবিত্রতা ও রবের সন্তুষ্টি অর্জনের মাধ্যম।” — সহিহ বুখারি: ১৯৩৪',
+                defaultActive: true
+            },
+            {
+                id: 'sn_toilet_dua', category: 'sunnah', title: 'টয়লেটে বাম পা দিয়ে প্রবেশ ও দোয়া ("আল্লাহুম্মা ইন্নি আউজুবিকা মিনাল খুবুসি ওয়াল খাবায়িস") এবং ডান পা দিয়ে বের হয়ে "গুফরানাকা" বলা',
+                hadith: 'সহিহ বুখারি: ১৪২; সুনানে আবু দাউদ: ৩০',
+                defaultActive: true
+            },
+            {
+                id: 'sn_wudu_sunnah', category: 'sunnah', title: 'সুন্নাহসম্মত অজু করা',
+                hadith: '“যে ব্যক্তি সুন্দরভাবে অজু করে, তার শরীর থেকে সমস্ত গুনাহ বের হয়ে যায়।” — সহিহ মুসলিম: ২৪৫',
+                defaultActive: false
+            },
+            {
+                id: 'sn_wudu_dua', category: 'sunnah', title: 'বিসমিল্লাহ বলে অজু শুরু, ডান দিক থেকে ধোয়া ও শেষে কালিমা শাহাদাত পড়া',
+                hadith: '“যে ব্যক্তি অজু শেষে কালিমা শাহাদাত পাঠ করবে, তার জন্য জান্নাতের আটটি দরজাই খুলে দেওয়া হবে।” — সহিহ মুসলিম: ২৩৪',
+                defaultActive: true
+            },
+            {
+                id: 'sn_no_sleep_fajr', category: 'sunnah', title: 'ফজরের পরে না ঘুমিয়ে কাজ শুরু করা',
+                hadith: '“হে আল্লাহ! আমার উম্মতের সকালবেলার কাজে বরকত দান করুন।” — তিরমিযী: ১২১২',
+                defaultActive: true
+            },
+            {
+                id: 'sn_dress', category: 'sunnah', title: 'ডান দিক থেকে পোশাক ও জুতা পরা শুরু করা এবং বাম দিক থেকে খোলা',
+                hadith: 'সহিহ বুখারি: ৫৮৫৬',
+                defaultActive: false
+            },
+            {
+                id: 'sn_exit_home', category: 'sunnah', title: 'ঘর থেকে বের হওয়ার দোয়া: "বিসমিল্লাহি তাওয়াক্কালতু আলাল্লাহি, ওয়া লা হাওলা ওয়া লা কুওয়্যাতা ইল্লা বিল্লাহ"',
+                hadith: 'সুনানে আবু দাউদ: ৫০৯৫',
+                defaultActive: true
+            },
+            {
+                id: 'sn_salam_all', category: 'sunnah', title: 'পরিচিত ও অপরিচিত সকল মুসলিমকে আগে সালাম দেওয়া',
+                hadith: 'সহিহ বুখারি: ১২',
+                defaultActive: false
+            },
+            {
+                id: 'sn_eat_right', category: 'sunnah', title: 'খাওয়া ও পান করার শুরুতে "বিসমিল্লাহ" বলা এবং ডান হাতে নিজের সামনের দিক থেকে খাওয়া',
+                hadith: 'সহিহ বুখারি: ৫৩৭৬',
+                defaultActive: true
+            },
+            {
+                id: 'sn_drink_adab', category: 'sunnah', title: 'বসে পান করা, পাত্রে ফুঁ না দেওয়া এবং তিন শ্বাসে পান করা',
+                hadith: 'সহিহ মুসলিম: ২০২৪, ২০২৮',
+                defaultActive: true
+            },
+            {
+                id: 'sn_eat_end', category: 'sunnah', title: 'খাওয়া শেষে "আলহামদুলিল্লাহ" বলা',
+                hadith: 'সহিহ মুসলিম: ২৭৩৪',
+                defaultActive: true
+            },
+            {
+                id: 'sn_12_sunnah', category: 'sunnah', title: 'দিনে-রাতে ১২ রাকাত সুন্নাতে মুয়াক্কাদাহ আদায় করা',
+                hadith: '“যে ব্যক্তি দিনে-রাতে ১২ রাকাত সুন্নত নামাজ আদায় করবে, জান্নাতে তার জন্য একটি ঘর নির্মাণ করা হবে।” — সহিহ মুসলিম: ৭২৮',
+                defaultActive: false
+            },
+            {
+                id: 'sn_walking_dhikr', category: 'sunnah', title: 'চলাফেরায় ও কাজের ফাঁকে "আস্তাগফিরুল্লাহ" ও দরুদ পাঠ করা',
+                hadith: 'সহিহ মুসলিম: ২৭০২, ৪০৮',
+                defaultActive: false
+            },
+            {
+                id: 'sn_sleep_wudu', category: 'sunnah', title: 'ঘুমানোর পূর্বে অজু করে বিছানায় যাওয়া এবং বিছানা ঝেড়ে নেওয়া',
+                hadith: 'সহিহ বুখারি: ২৪৭, ৬৩২০',
+                defaultActive: false
+            },
+            {
+                id: 'sn_sleep_right', category: 'sunnah', title: 'ডান কাত হয়ে শোয়া এবং ডান হাত গালের নিচে রাখা',
+                hadith: 'সহিহ বুখারি: ৬৩১৫',
+                defaultActive: false
+            },
+            {
+                id: 'sn_sleep_quls', category: 'sunnah', title: 'আয়াতুল কুরসি, সূরা ইখলাস, ফালাক ও নাস পড়ে শরীরে ফুঁ দেওয়া',
+                hadith: 'সহিহ বুখারি: ২৩১১, ৫০১৭',
+                defaultActive: true
+            },
+            {
+                id: 'sn_sleep_dua', category: 'sunnah', title: 'ঘুমানোর দোয়া পড়া: "আল্লাহুম্মা বিসমিকা আমুতু ওয়া আহইয়া"',
+                hadith: 'সহিহ বুখারি: ৬৩২৪',
+                defaultActive: true
+            }
+        ];
+
+        const JUMUAH_CHECKLIST = [
+            { id: 'jm_1', title: 'গোসল, সুগন্ধি ও পরিচ্ছন্ন পোশাক পরা' },
+            { id: 'jm_2', title: 'তাড়াতাড়ি মসজিদে যাওয়া' },
+            { id: 'jm_3', title: 'ইমামের আশেপাশে থাকা ও মনোযোগ দিয়ে খুতবা শোনা' },
+            { id: 'jm_4', title: 'সম্পূর্ণ জুমার নামাজ আদায় করা' },
+            { id: 'jm_5', title: 'সূরা কাহফ তিলাওয়াত করা' },
+            { id: 'jm_6', title: 'বেশি বেশি দরুদ শরীফ পড়া' },
+            { id: 'jm_7', title: 'আসরের পরে দোয়া কবুলের সময়ে দোয়া করা' }
+        ];
+
+        // ==========================================
+        // 2. OFFLINE STATE MANAGEMENT (LOCALSTORAGE)
+        // ==========================================
+        const STORAGE_KEY = 'muhasaba_kahf_offline_v1';
+
+        let appState = {
+            categories: [...DEFAULT_CATEGORIES],
+            customHabits: [],
+            activeHabitIds: MASTER_HABITS_LIBRARY.filter(h => h.defaultActive).map(h => h.id),
+            // logs: { "YYYY-MM-DD": { habits: ["id1", ...], salahSub: { "salah_fajr": ["masjid", ...] }, jumuah: ["jm_1", ...] } }
+            logs: {},
+            // tempTasks: [ { id, title, date: "YYYY-MM-DD", time: "HH:MM", expiresAt: timestamp, notified: false } ]
+            tempTasks: [],
+            theme: 'light'
+        };
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {
+                console.error("Failed to load offline data:", e);
+            }
+            if (appState.theme === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.error("Failed to save offline data:", e);
+            }
+        }
+
+        // Helper: Get all habits (Master + Custom)
+        function getAllHabits() {
+            return [...MASTER_HABITS_LIBRARY, ...appState.customHabits];
+        }
+
+        // Helper: Format Date to YYYY-MM-DD in local timezone
+        function toDateKey(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        let selectedDate = new Date();
+        let currentCategoryFilter = 'all';
+        let expandedSalahId = null;
+        let calViewDate = new Date();
+        let calSelectedDateKey = toDateKey(new Date());
+        let reportPeriod = 'daily';
+
+        // ==========================================
+        // 3. DATE, HIJRI CALENDAR & NOTIFICATIONS
+        // ==========================================
+        function updateHeaderDates() {
+            const now = new Date();
+            try {
+                const bnDate = now.toLocaleDateString('bn-BD', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                document.getElementById('gregorian-date').textContent = bnDate;
+            } catch (e) {
+                document.getElementById('gregorian-date').textContent = now.toDateString();
+            }
+
+            try {
+                // Islamic Hijri Calendar formatting via Intl API
+                const hijriStr = new Intl.DateTimeFormat('bn-BD-u-ca-islamic-umalqura', {
+                    day: 'numeric', month: 'long', year: 'numeric'
+                }).format(now);
+                document.getElementById('hijri-date').textContent = hijriStr;
+            } catch (e) {
+                document.getElementById('hijri-date').textContent = 'হিজরি ক্যালেন্ডার';
+            }
+        }
+
+        function getHijriString(dateObj) {
+            try {
+                return new Intl.DateTimeFormat('bn-BD-u-ca-islamic-umalqura', {
+                    day: 'numeric', month: 'long', year: 'numeric'
+                }).format(dateObj);
+            } catch (e) {
+                return '';
+            }
+        }
+
+        // Notification & Alarm System
+        function requestNotifPermission() {
+            if (!("Notification" in window)) {
+                showToast("আপনার ব্রাউজার নোটিফিকেশন সাপোর্ট করে না");
+                return;
+            }
+            Notification.requestPermission().then(perm => {
+                if (perm === "granted") {
+                    showToast("রিমাইন্ডার নোটিফিকেশন চালু হয়েছে!");
+                    document.getElementById('notif-dot').classList.remove('hidden');
+                    checkFridayNotification();
+                } else {
+                    showToast("নোটিফিকেশন অনুমতি দেওয়া হয়নি");
+                }
+            });
+        }
+
+        function triggerNotification(title, body) {
+            // Play gentle Web Audio chime
+            playAlarmSound();
+            if ("Notification" in window && Notification.permission === "granted") {
+                new Notification(title, { body });
+            }
+        }
+
+        function playAlarmSound() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+                osc.frequency.setValueAtTime(880, ctx.currentTime + 0.18); // A5
+                gain.gain.setValueAtTime(0.2, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.7);
+            } catch (e) {}
+        }
+
+        function checkFridayNotification() {
+            const now = new Date();
+            if (now.getDay() === 5) { // Friday
+                const todayKey = toDateKey(now);
+                const notifiedKey = localStorage.getItem('muhasaba_friday_notif');
+                if (notifiedKey !== todayKey) {
+                    localStorage.setItem('muhasaba_friday_notif', todayKey);
+                    setTimeout(() => {
+                        triggerNotification("জুমার দিনের বিশেষ আমল ✨", "আজ পবিত্র জুমাবার! সূরা কাহফ তিলাওয়াত, গোসল, সুগন্ধি ও আগেভাগে মসজিদে যাওয়ার আমলগুলো চেক করুন।");
+                        showToast("আজ জুমাবার! জুমার বিশেষ আমল সেকশন চালু হয়েছে");
+                    }, 1500);
+                }
+            }
+        }
+
+        // Background Interval: Check Temporary Tasks Expiration & Alarms every 15s
+        function startTaskMonitor() {
+            setInterval(() => {
+                const now = Date.now();
+                let changed = false;
+
+                appState.tempTasks.forEach(task => {
+                    if (!task.notified && now >= task.expiresAt) {
+                        task.notified = true;
+                        changed = true;
+                        // Show In-App Alarm Modal + System Notification
+                        document.getElementById('alarm-title').textContent = task.title;
+                        document.getElementById('alarm-time-text').textContent = `নির্ধারিত সময় (${task.time}) পূর্ণ হয়েছে। কাজটি সম্পন্ন হলে তালিকা থেকে সরে যাবে।`;
+                        const modal = document.getElementById('alarm-modal');
+                        modal.classList.remove('hidden');
+                        modal.classList.add('flex');
+                        triggerNotification("মুহাসাবা অ্যালার্ম ⏰", task.title);
+                    }
+                });
+
+                // Auto-remove tasks that expired more than 2 minutes ago (after alarm trigger)
+                const beforeLen = appState.tempTasks.length;
+                appState.tempTasks = appState.tempTasks.filter(t => now < (t.expiresAt + 120000));
+                if (appState.tempTasks.length !== beforeLen) {
+                    changed = true;
+                }
+
+                if (changed) {
+                    saveState();
+                    renderTempTasks();
+                    if (!document.getElementById('view-calendar').classList.contains('hidden')) {
+                        renderCalendar();
+                    }
+                }
+            }, 10000);
+        }
+
+        function dismissAlarm() {
+            const modal = document.getElementById('alarm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            // Remove notified expired tasks immediately on dismiss
+            const now = Date.now();
+            appState.tempTasks = appState.tempTasks.filter(t => now < t.expiresAt);
+            saveState();
+            renderTempTasks();
+        }
+
+        // ==========================================
+        // 4. TRACKER VIEW RENDERING & INTERACTION
+        // ==========================================
+        function getDayLog(dateKey) {
+            if (!appState.logs[dateKey]) {
+                appState.logs[dateKey] = { habits: [], salahSub: {}, jumuah: [] };
+            }
+            return appState.logs[dateKey];
+        }
+
+        function renderDateStrip() {
+            const strip = document.getElementById('date-strip');
+            strip.innerHTML = '';
+            const daysBn = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'];
+            const todayKey = toDateKey(new Date());
+            const selKey = toDateKey(selectedDate);
+
+            // Show 7 days centered/ending on today (last 6 days + today)
+            for (let i = 6; i >= 0; i--) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                const dKey = toDateKey(d);
+                const isSelected = dKey === selKey;
+                const isToday = dKey === todayKey;
+
+                const log = getDayLog(dKey);
+                const doneCount = log.habits.length;
+                const totalActive = appState.activeHabitIds.length;
+                const isComplete = totalActive > 0 && doneCount >= totalActive;
+
+                const btn = document.createElement('button');
+                btn.onclick = () => {
+                    selectedDate = d;
+                    renderTrackerView();
+                };
+                btn.className = `flex flex-col items-center justify-center py-2 px-1 rounded-xl border transition tap-effect ${
+                    isSelected
+                        ? 'bg-gold-400 text-kahf-950 border-gold-300 font-bold shadow-md'
+                        : 'bg-white/5 hover:bg-white/15 text-white border-white/10'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="text-[10px] opacity-80">${daysBn[d.getDay()]}</span>
+                    <span class="font-num text-xs font-bold mt-0.5">${d.getDate()}</span>
+                    <div class="mt-1 w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${
+                        isComplete ? 'bg-kahf-500 text-white' : isSelected ? 'bg-kahf-950/15 text-kahf-950' : 'bg-white/10 text-kahf-200'
+                    }">
+                        ${isComplete ? '<i class="ph-bold ph-check"></i>' : doneCount}
+                    </div>
+                `;
+                strip.appendChild(btn);
+            }
+        }
+
+        function jumpToToday() {
+            selectedDate = new Date();
+            renderTrackerView();
+        }
+
+        function renderCategoryPills() {
+            const bar = document.getElementById('category-filter-bar');
+            const activeHabits = getAllHabits().filter(h => appState.activeHabitIds.includes(h.id));
+            const usedCatIds = new Set(activeHabits.map(h => h.category));
+
+            let html = `
+                <button onclick="setCatFilter('all')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+                    currentCategoryFilter === 'all'
+                        ? 'bg-kahf-600 text-white shadow-sm'
+                        : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800'
+                }">সব বিভাগ (${activeHabits.length})</button>
+            `;
+
+            appState.categories.forEach(cat => {
+                if (!usedCatIds.has(cat.id)) return;
+                const isAct = currentCategoryFilter === cat.id;
+                html += `
+                    <button onclick="setCatFilter('${cat.id}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-1.5 ${
+                        isAct
+                            ? 'bg-kahf-600 text-white font-semibold shadow-sm'
+                            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-kahf-400'
+                    }">
+                        <i class="ph-fill ${cat.icon}"></i>
+                        <span>${cat.name}</span>
+                    </button>
+                `;
+            });
+            bar.innerHTML = html;
+        }
+
+        function setCatFilter(catId) {
+            currentCategoryFilter = catId;
+            renderCategoryPills();
+            renderActiveHabits();
+        }
+
+        function renderJumuahSection() {
+            const section = document.getElementById('jumuah-section');
+            // Show ONLY if selectedDate is Friday (getDay() === 5)
+            if (selectedDate.getDay() !== 5) {
+                section.classList.add('hidden');
+                return;
+            }
+            section.classList.remove('hidden');
+
+            const dKey = toDateKey(selectedDate);
+            const log = getDayLog(dKey);
+            const list = document.getElementById('jumuah-list');
+
+            list.innerHTML = JUMUAH_CHECKLIST.map(item => {
+                const isDone = log.jumuah.includes(item.id);
+                return `
+                    <div onclick="toggleJumuahItem('${item.id}')" class="cursor-pointer tap-effect flex items-center gap-2.5 p-3 rounded-xl bg-white/90 dark:bg-slate-900/80 border ${
+                        isDone ? 'border-amber-400 bg-amber-50/50' : 'border-amber-200/70 dark:border-amber-800/40'
+                    } transition select-none">
+                        <div class="w-5 h-5 rounded-md flex items-center justify-center border transition shrink-0 ${
+                            isDone ? 'bg-amber-500 border-amber-500 text-white' : 'border-amber-400'
+                        }">
+                            ${isDone ? '<i class="ph-bold ph-check text-xs"></i>' : ''}
+                        </div>
+                        <span class="text-xs sm:text-sm font-medium ${isDone ? 'line-through opacity-60' : 'text-slate-800 dark:text-slate-100'}">${item.title}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleJumuahItem(jmId) {
+            const dKey = toDateKey(selectedDate);
+            const log = getDayLog(dKey);
+            const idx = log.jumuah.indexOf(jmId);
+            if (idx > -1) {
+                log.jumuah.splice(idx, 1);
+            } else {
+                log.jumuah.push(jmId);
+                showToast("জুমার সুন্নাহ সম্পন্ন! বারাকাল্লাহু ফীক");
+            }
+            saveState();
+            renderJumuahSection();
+        }
+
+        function renderActiveHabits() {
+            const container = document.getElementById('active-habits-container');
+            container.innerHTML = '';
+
+            const dKey = toDateKey(selectedDate);
+            const log = getDayLog(dKey);
+            const allHabits = getAllHabits();
+            const activeHabits = allHabits.filter(h => appState.activeHabitIds.includes(h.id));
+
+            if (activeHabits.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6">
+                        <i class="ph-duotone ph-books text-5xl text-kahf-500 mx-auto"></i>
+                        <h3 class="font-bold text-lg mt-2">আপনার তালিকায় কোনো অভ্যাস নেই</h3>
+                        <p class="text-xs text-slate-500 mt-1">আমল লাইব্রেরি থেকে আপনার পছন্দের বিভাগ ও অভ্যাস বেছে নিন</p>
+                        <button onclick="openLibraryModal()" class="mt-4 px-5 py-2.5 rounded-xl bg-kahf-600 text-white text-sm font-semibold">আমল লাইব্রেরি খুলুন</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const catsToShow = currentCategoryFilter === 'all'
+                ? appState.categories
+                : appState.categories.filter(c => c.id === currentCategoryFilter);
+
+            catsToShow.forEach(cat => {
+                const catHabits = activeHabits.filter(h => h.category === cat.id);
+                if (catHabits.length === 0) return;
+
+                const catDoneCount = catHabits.filter(h => log.habits.includes(h.id)).length;
+                const catStreak = calculateCategoryStreak(cat.id);
+
+                const card = document.createElement('div');
+                card.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden';
+
+                let habitsHtml = catHabits.map(habit => {
+                    const isDone = log.habits.includes(habit.id);
+                    const habitStreak = calculateHabitStreak(habit.id);
+                    const isExpanded = expandedSalahId === habit.id;
+
+                    // Salah sub-tasks if applicable
+                    let salahSubHtml = '';
+                    if (habit.isSalah) {
+                        const subDoneList = log.salahSub[habit.id] || [];
+                        salahSubHtml = `
+                            <div class="${isExpanded ? 'block' : 'hidden'} mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2 pl-2">
+                                <div class="text-[11px] font-semibold text-kahf-700 dark:text-kahf-300 bg-kahf-50 dark:bg-kahf-950/50 p-2 rounded-lg">
+                                    <i class="ph-fill ph-info"></i> সুন্নাতে মুয়াক্কাদাহ ও নফল: ${habit.sunnahNote}
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                    ${[...SALAH_SUBTASKS, { id: 'sunnah_muakkadah', label: 'সুন্নাতে মুয়াক্কাদাহ আদায় করেছি' }].map(st => {
+                                        const stChecked = subDoneList.includes(st.id);
+                                        return `
+                                            <div onclick="toggleSalahSub(event, '${habit.id}', '${st.id}')" class="cursor-pointer flex items-center gap-2 p-2 rounded-lg border text-xs transition ${
+                                                stChecked
+                                                    ? 'bg-kahf-50 dark:bg-kahf-900/30 border-kahf-300 dark:border-kahf-700 text-kahf-900 dark:text-kahf-100 font-medium'
+                                                    : 'bg-slate-50/70 dark:bg-slate-800/50 border-slate-200/70 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                                            }">
+                                                <div class="w-4 h-4 rounded flex items-center justify-center border ${stChecked ? 'bg-kahf-600 border-kahf-600 text-white' : 'border-slate-400'}">
+                                                    ${stChecked ? '<i class="ph-bold ph-check text-[10px]"></i>' : ''}
+                                                </div>
+                                                <span>${st.label}</span>
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    return `
+                        <div class="p-4 hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition">
+                            <div class="flex items-start justify-between gap-3">
+                                <div onclick="toggleHabit('${habit.id}')" class="flex items-start gap-3 cursor-pointer flex-1 select-none">
+                                    <div class="w-6 h-6 mt-0.5 rounded-lg flex items-center justify-center border-2 transition shrink-0 ${
+                                        isDone
+                                            ? 'bg-kahf-600 border-kahf-600 text-white shadow-sm'
+                                            : 'border-slate-300 dark:border-slate-600 hover:border-kahf-500'
+                                    }">
+                                        ${isDone ? '<i class="ph-bold ph-check text-sm"></i>' : ''}
+                                    </div>
+                                    <div class="space-y-1 flex-1">
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="font-semibold text-sm sm:text-base ${isDone ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-100'}">${habit.title}</span>
+                                            ${habitStreak > 0 ? `<span class="inline-flex items-center gap-0.5 text-[11px] font-bold px-2 py-0.5 rounded-full bg-orange-100 dark:bg-orange-950/60 text-orange-600 dark:text-orange-400"><i class="ph-fill ph-fire"></i> ${habitStreak} দিন</span>` : ''}
+                                        </div>
+                                        ${habit.hadith ? `<p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-relaxed italic border-l-2 border-kahf-400/60 pl-2">${habit.hadith}</p>` : ''}
+                                    </div>
+                                </div>
+
+                                ${habit.isSalah ? `
+                                    <button onclick="toggleSalahExpand('${habit.id}')" class="px-2.5 py-1.5 rounded-lg bg-kahf-50 dark:bg-kahf-900/40 text-kahf-700 dark:text-kahf-300 text-xs font-semibold flex items-center gap-1 shrink-0 hover:bg-kahf-100 transition">
+                                        <span>বিস্তারিত</span>
+                                        <i class="ph-bold ${isExpanded ? 'ph-caret-up' : 'ph-caret-down'}"></i>
+                                    </button>
+                                ` : ''}
+                            </div>
+                            ${salahSubHtml}
+                        </div>
+                    `;
+                }).join('');
+
+                card.innerHTML = `
+                    <div class="px-4 py-3 bg-slate-50/90 dark:bg-slate-800/60 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <i class="ph-fill ${cat.icon} text-lg text-kahf-600 dark:text-kahf-400"></i>
+                            <h3 class="font-bold text-xs sm:text-sm text-slate-800 dark:text-slate-100">${cat.name}</h3>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${catStreak > 0 ? `<span class="text-[11px] font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-0.5"><i class="ph-fill ph-fire"></i> ${catStreak} দিন</span>` : ''}
+                            <span class="font-num text-xs font-bold px-2.5 py-0.5 rounded-full bg-kahf-100 dark:bg-kahf-900/60 text-kahf-800 dark:text-kahf-200">${catDoneCount}/${catHabits.length}</span>
+                        </div>
+                    </div>
+                    <div class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                        ${habitsHtml}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleSalahExpand(id) {
+            expandedSalahId = expandedSalahId === id ? null : id;
+            renderActiveHabits();
+        }
+
+        function toggleSalahSub(event, salahId, subId) {
+            event.stopPropagation();
+            const dKey = toDateKey(selectedDate);
+            const log = getDayLog(dKey);
+            if (!log.salahSub[salahId]) log.salahSub[salahId] = [];
+            const arr = log.salahSub[salahId];
+            const idx = arr.indexOf(subId);
+            if (idx > -1) {
+                arr.splice(idx, 1);
+            } else {
+                arr.push(subId);
+                showToast("মাশাআল্লাহ! সুন্নাহ ও আযকার সম্পন্ন");
+            }
+            saveState();
+            renderActiveHabits();
+        }
+
+        function toggleHabit(habitId) {
+            const dKey = toDateKey(selectedDate);
+            const log = getDayLog(dKey);
+            const idx = log.habits.indexOf(habitId);
+
+            if (idx > -1) {
+                log.habits.splice(idx, 1);
+            } else {
+                log.habits.push(habitId);
+                showToast("আলহামদুলিল্লাহ! আমলটি সম্পন্ন হয়েছে");
+            }
+            saveState();
+            renderTrackerDashboard();
+            renderDateStrip();
+            renderActiveHabits();
+        }
+
+        function renderTrackerDashboard() {
+            const dKey = toDateKey(selectedDate);
+            const todayKey = toDateKey(new Date());
+            const log = getDayLog(dKey);
+
+            const total = appState.activeHabitIds.length;
+            const completed = log.habits.filter(id => appState.activeHabitIds.includes(id)).length;
+            const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+            document.getElementById('selected-date-label').textContent = dKey === todayKey ? 'আজকের অগ্রগতি' : `${dKey} এর অগ্রগতি`;
+            document.getElementById('completed-count').textContent = completed;
+            document.getElementById('total-count').textContent = total;
+            document.getElementById('progress-percent').textContent = `${percent}%`;
+            document.getElementById('progress-ring').setAttribute('stroke-dasharray', `${percent}, 100`);
+
+            const gStreak = calculateGlobalStreak();
+            document.getElementById('global-streak').textContent = `ধারাবাহিকতা: ${gStreak} দিন`;
+        }
+
+        function renderTrackerView() {
+            renderTrackerDashboard();
+            renderDateStrip();
+            renderTempTasks();
+            renderJumuahSection();
+            renderCategoryPills();
+            renderActiveHabits();
+        }
+
+        // ==========================================
+        // 5. TEMPORARY TIME-BOUND TASKS
+        // ==========================================
+        function renderTempTasks() {
+            const now = Date.now();
+            // Clean expired
+            appState.tempTasks = appState.tempTasks.filter(t => now < (t.expiresAt + 120000));
+            const list = document.getElementById('temp-tasks-list');
+
+            if (appState.tempTasks.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-400 dark:text-slate-500 py-1">বর্তমানে কোনো অস্থায়ী টাস্ক বা অ্যালার্ম সেট করা নেই।</p>`;
+                return;
+            }
+
+            list.innerHTML = appState.tempTasks.map(task => {
+                const remainingMs = task.expiresAt - now;
+                const minsLeft = Math.max(0, Math.round(remainingMs / 60000));
+                return `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50">
+                        <div class="flex items-center gap-2.5">
+                            <i class="ph-fill ph-alarm text-indigo-600 dark:text-indigo-400 text-lg"></i>
+                            <div>
+                                <p class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">${task.title}</p>
+                                <p class="text-[11px] text-indigo-600 dark:text-indigo-400 font-num">${task.date} • ${task.time} (${minsLeft > 0 ? minsLeft + ' মিনিট বাকি' : 'সময় হয়েছে'})</p>
+                            </div>
+                        </div>
+                        <button onclick="deleteTempTask('${task.id}')" class="p-1.5 text-slate-400 hover:text-rose-500 rounded-lg" title="সম্পন্ন / মুছুন">
+                            <i class="ph-bold ph-check-circle text-lg"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function deleteTempTask(id) {
+            appState.tempTasks = appState.tempTasks.filter(t => t.id !== id);
+            saveState();
+            renderTempTasks();
+            showToast("টাস্কটি সম্পন্ন ও তালিকা থেকে সরানো হয়েছে");
+        }
+
+        // ==========================================
+        // 6. HABIT LIBRARY MODAL (ADD/REMOVE FROM MASTER)
+        // ==========================================
+        let libSelectedCat = 'salah';
+
+        function openLibraryModal() {
+            const modal = document.getElementById('library-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderLibraryTabs();
+            renderLibraryHabits();
+        }
+
+        function closeLibraryModal() {
+            const modal = document.getElementById('library-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            renderTrackerView();
+        }
+
+        function renderLibraryTabs() {
+            const tabs = document.getElementById('lib-cat-tabs');
+            tabs.innerHTML = appState.categories.map(cat => `
+                <button onclick="libSelectedCat='${cat.id}'; renderLibraryTabs(); renderLibraryHabits();" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition ${
+                    libSelectedCat === cat.id
+                        ? 'bg-kahf-600 text-white'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                }">${cat.name}</button>
+            `).join('');
+        }
+
+        function renderLibraryHabits() {
+            const list = document.getElementById('lib-habits-list');
+            const catHabits = getAllHabits().filter(h => h.category === libSelectedCat);
+
+            if (catHabits.length === 0) {
+                list.innerHTML = `<p class="text-center text-sm text-slate-500 py-8">এই বিভাগে এখনো কোনো অভ্যাস নেই। নিচের বাটন থেকে নতুন অভ্যাস যোগ করুন।</p>`;
+                return;
+            }
+
+            list.innerHTML = catHabits.map(h => {
+                const isAdded = appState.activeHabitIds.includes(h.id);
+                return `
+                    <div onclick="toggleHabitInUserList('${h.id}')" class="cursor-pointer p-3.5 rounded-2xl border transition flex items-start justify-between gap-3 ${
+                        isAdded
+                            ? 'bg-kahf-50/70 dark:bg-kahf-950/30 border-kahf-400 dark:border-kahf-700'
+                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-kahf-300'
+                    }">
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-sm text-slate-800 dark:text-slate-100">${h.title}</h4>
+                            ${h.hadith ? `<p class="text-xs text-slate-500 dark:text-slate-400">${h.hadith}</p>` : ''}
+                        </div>
+                        <button class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition ${
+                            isAdded
+                                ? 'bg-kahf-600 text-white'
+                                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                        }">
+                            ${isAdded ? '✓ যুক্ত আছে' : '+ যুক্ত করুন'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleHabitInUserList(habitId) {
+            const idx = appState.activeHabitIds.indexOf(habitId);
+            if (idx > -1) {
+                appState.activeHabitIds.splice(idx, 1);
+                showToast("তালিকা থেকে সরানো হয়েছে");
+            } else {
+                appState.activeHabitIds.push(habitId);
+                showToast("আপনার ট্র্যাকার তালিকায় যুক্ত হয়েছে");
+            }
+            saveState();
+            renderLibraryHabits();
+        }
+
+        // ==========================================
+        // 7. CREATE CUSTOM HABIT / CATEGORY / TASK
+        // ==========================================
+        function openCreateModal(mode = 'habit') {
+            const modal = document.getElementById('create-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Populate category dropdown
+            const sel = document.getElementById('ch-category');
+            sel.innerHTML = appState.categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+            // Set default date for temp task to today
+            document.getElementById('tt-date').value = toDateKey(new Date());
+            setCreateMode(mode);
+        }
+
+        function closeCreateModal() {
+            const modal = document.getElementById('create-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function setCreateMode(mode) {
+            ['habit', 'category', 'task'].forEach(m => {
+                const tab = document.getElementById(`cm-tab-${m}`);
+                const form = document.getElementById(`form-${m}`);
+                if (m === mode) {
+                    tab.className = 'py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-kahf-600 shadow-sm';
+                    form.classList.remove('hidden');
+                } else {
+                    tab.className = 'py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300';
+                    form.classList.add('hidden');
+                }
+            });
+        }
+
+        function saveCustomHabit(e) {
+            e.preventDefault();
+            const title = document.getElementById('ch-title').value.trim();
+            const category = document.getElementById('ch-category').value;
+            const hadith = document.getElementById('ch-hadith').value.trim();
+            if (!title) return;
+
+            const newId = 'custom_h_' + Date.now();
+            appState.customHabits.push({ id: newId, category, title, hadith, isCustom: true });
+            appState.activeHabitIds.push(newId);
+            saveState();
+            e.target.reset();
+            closeCreateModal();
+            renderTrackerView();
+            showToast("নতুন অভ্যাস তৈরি ও যুক্ত হয়েছে!");
+        }
+
+        function saveCustomCategory(e) {
+            e.preventDefault();
+            const name = document.getElementById('cc-name').value.trim();
+            const icon = document.getElementById('cc-icon').value;
+            if (!name) return;
+
+            const newCatId = 'custom_cat_' + Date.now();
+            appState.categories.push({ id: newCatId, name, icon, isCustom: true });
+            saveState();
+            e.target.reset();
+            showToast(`"${name}" বিভাগ তৈরি হয়েছে! এখন এতে অভ্যাস যোগ করুন`);
+            openCreateModal('habit');
+            document.getElementById('ch-category').value = newCatId;
+        }
+
+        function saveTempTask(e) {
+            e.preventDefault();
+            const title = document.getElementById('tt-title').value.trim();
+            const dateStr = document.getElementById('tt-date').value;
+            const timeStr = document.getElementById('tt-time').value;
+            if (!title || !dateStr || !timeStr) return;
+
+            const expiresAt = new Date(`${dateStr}T${timeStr}`).getTime();
+            appState.tempTasks.push({
+                id: 'task_' + Date.now(),
+                title,
+                date: dateStr,
+                time: timeStr,
+                expiresAt,
+                notified: false
+            });
+            saveState();
+            e.target.reset();
+            closeCreateModal();
+            renderTempTasks();
+            if (!document.getElementById('view-calendar').classList.contains('hidden')) renderCalendar();
+            showToast("অস্থায়ী টাস্ক ও অ্যালার্ম সেট হয়েছে!");
+        }
+
+        // ==========================================
+        // 8. CALENDAR VIEW (GREGORIAN + HIJRI)
+        // ==========================================
+        function renderCalendar() {
+            const year = calViewDate.getFullYear();
+            const month = calViewDate.getMonth();
+
+            const monthTitle = calViewDate.toLocaleDateString('bn-BD', { month: 'long', year: 'numeric' });
+            document.getElementById('cal-month-title').textContent = monthTitle;
+            document.getElementById('cal-hijri-month').textContent = getHijriString(new Date(year, month, 15));
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+
+            for (let i = 0; i < firstDay; i++) {
+                grid.innerHTML += `<div></div>`;
+            }
+
+            const todayKey = toDateKey(new Date());
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dObj = new Date(year, month, day);
+                const dKey = toDateKey(dObj);
+                const isSelected = dKey === calSelectedDateKey;
+                const isToday = dKey === todayKey;
+                const isFriday = dObj.getDay() === 5;
+
+                const hasLog = appState.logs[dKey] && appState.logs[dKey].habits.length > 0;
+                const hasTask = appState.tempTasks.some(t => t.date === dKey);
+
+                let hijriDay = '';
+                try {
+                    hijriDay = new Intl.DateTimeFormat('bn-BD-u-ca-islamic-umalqura', { day: 'numeric' }).format(dObj);
+                } catch (e) {}
+
+                const cell = document.createElement('button');
+                cell.onclick = () => {
+                    calSelectedDateKey = dKey;
+                    renderCalendar();
+                };
+                cell.className = `p-1.5 sm:p-2 rounded-xl border flex flex-col items-center justify-between min-h-[54px] transition ${
+                    isSelected
+                        ? 'bg-kahf-600 text-white border-kahf-600 shadow-md'
+                        : isToday
+                            ? 'bg-kahf-50 dark:bg-kahf-950/50 border-kahf-400 text-kahf-900 dark:text-kahf-100'
+                            : 'bg-slate-50/60 dark:bg-slate-800/40 border-slate-200/60 dark:border-slate-800 hover:border-kahf-400'
+                }`;
+
+                cell.innerHTML = `
+                    <span class="font-num text-xs sm:text-sm font-bold ${isFriday && !isSelected ? 'text-amber-600 dark:text-amber-400' : ''}">${day}</span>
+                    <span class="text-[9px] opacity-75">${hijriDay}</span>
+                    <div class="flex items-center gap-1 mt-0.5 h-1.5">
+                        ${hasLog ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-gold-400' : 'bg-kahf-500'}"></span>` : ''}
+                        ${hasTask ? `<span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>` : ''}
+                    </div>
+                `;
+                grid.appendChild(cell);
+            }
+
+            renderCalendarSelectedDetails();
+        }
+
+        function changeCalMonth(delta) {
+            calViewDate.setMonth(calViewDate.getMonth() + delta);
+            renderCalendar();
+        }
+
+        function renderCalendarSelectedDetails() {
+            const dObj = new Date(calSelectedDateKey + 'T00:00:00');
+            document.getElementById('cal-selected-date-title').textContent = `তারিখ: ${calSelectedDateKey}`;
+            document.getElementById('cal-selected-hijri').textContent = `হিজরি: ${getHijriString(dObj)}`;
+
+            const list = document.getElementById('cal-events-list');
+            const tasks = appState.tempTasks.filter(t => t.date === calSelectedDateKey);
+            const log = getDayLog(calSelectedDateKey);
+
+            let html = '';
+            if (dObj.getDay() === 5) {
+                html += `<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-800 dark:text-amber-200 font-medium">✨ পবিত্র জুমাবার — জুমার বিশেষ সুন্নাহ চেকলিস্ট প্রযোজ্য</div>`;
+            }
+
+            html += `<div class="p-3 rounded-xl bg-kahf-50/70 dark:bg-kahf-950/30 border border-kahf-200 dark:border-kahf-800 text-xs flex items-center justify-between">
+                <span>এই দিনে সম্পন্নকৃত অভ্যাস: <strong>${log.habits.length} টি</strong></span>
+                <button onclick="selectedDate=new Date('${calSelectedDateKey}T00:00:00'); switchTab('tracker');" class="text-kahf-700 dark:text-kahf-300 font-bold underline">ট্র্যাকারে দেখুন</button>
+            </div>`;
+
+            if (tasks.length > 0) {
+                html += tasks.map(t => `
+                    <div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 flex items-center justify-between text-xs">
+                        <div>
+                            <p class="font-bold text-slate-800 dark:text-white">${t.title}</p>
+                            <p class="text-indigo-600 dark:text-indigo-400">সময়: ${t.time}</p>
+                        </div>
+                        <button onclick="deleteTempTask('${t.id}'); renderCalendar();" class="text-rose-500 font-semibold">মুছুন</button>
+                    </div>
+                `).join('');
+            }
+            list.innerHTML = html;
+        }
+
+        // ==========================================
+        // 9. STREAKS & COMPREHENSIVE REPORTS ENGINE
+        // ==========================================
+        function calculateHabitStreak(habitId) {
+            let streak = 0;
+            const d = new Date();
+            // Check today first; if not done today, check from yesterday
+            let key = toDateKey(d);
+            if (!getDayLog(key).habits.includes(habitId)) {
+                d.setDate(d.getDate() - 1);
+            }
+            while (true) {
+                key = toDateKey(d);
+                if (getDayLog(key).habits.includes(habitId)) {
+                    streak++;
+                    d.setDate(d.getDate() - 1);
+                } else {
+                    break;
+                }
+            }
+            return streak;
+        }
+
+        function calculateCategoryStreak(catId) {
+            const catHabits = getAllHabits().filter(h => h.category === catId && appState.activeHabitIds.includes(h.id));
+            if (catHabits.length === 0) return 0;
+
+            let streak = 0;
+            const d = new Date();
+            const isCatDoneOn = (k) => {
+                const done = getDayLog(k).habits;
+                return catHabits.some(h => done.includes(h.id));
+            };
+
+            if (!isCatDoneOn(toDateKey(d))) {
+                d.setDate(d.getDate() - 1);
+            }
+            while (isCatDoneOn(toDateKey(d))) {
+                streak++;
+                d.setDate(d.getDate() - 1);
+            }
+            return streak;
+        }
+
+        function calculateGlobalStreak() {
+            let streak = 0;
+            const d = new Date();
+            if (getDayLog(toDateKey(d)).habits.length === 0) {
+                d.setDate(d.getDate() - 1);
+            }
+            while (getDayLog(toDateKey(d)).habits.length > 0) {
+                streak++;
+                d.setDate(d.getDate() - 1);
+            }
+            return streak;
+        }
+
+        function setReportPeriod(period) {
+            reportPeriod = period;
+            document.querySelectorAll('.rep-tab').forEach(btn => {
+                if (btn.dataset.period === period) {
+                    btn.className = 'rep-tab py-2 rounded-xl text-xs sm:text-sm font-bold bg-kahf-600 text-white transition';
+                } else {
+                    btn.className = 'rep-tab py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition';
+                }
+            });
+            renderReportsView();
+        }
+
+        function getDateKeysForPeriod(period) {
+            const keys = [];
+            const days = period === 'daily' ? 1 : period === 'weekly' ? 7 : period === 'monthly' ? 30 : 365;
+            for (let i = 0; i < days; i++) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                keys.push(toDateKey(d));
+            }
+            return keys;
+        }
+
+        function renderReportsView() {
+            const keys = getDateKeysForPeriod(reportPeriod);
+            const activeHabits = getAllHabits().filter(h => appState.activeHabitIds.includes(h.id));
+            const totalPossible = activeHabits.length * keys.length;
+
+            let totalCompleted = 0;
+            let activeDaysCount = 0;
+
+            keys.forEach(k => {
+                const done = getDayLog(k).habits.filter(id => appState.activeHabitIds.includes(id));
+                totalCompleted += done.length;
+                if (done.length > 0) activeDaysCount++;
+            });
+
+            const overallRate = totalPossible === 0 ? 0 : Math.round((totalCompleted / totalPossible) * 100);
+            const globalStreak = calculateGlobalStreak();
+
+            // 1. Summary Cards
+            document.getElementById('report-summary-cards').innerHTML = `
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+                    <p class="text-xs text-slate-500">গড় সফলতা</p>
+                    <p class="font-num text-2xl font-bold text-kahf-600 dark:text-kahf-400 mt-1">${overallRate}%</p>
+                </div>
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+                    <p class="text-xs text-slate-500">মোট সম্পন্ন আমল</p>
+                    <p class="font-num text-2xl font-bold text-slate-800 dark:text-white mt-1">${totalCompleted}</p>
+                </div>
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+                    <p class="text-xs text-slate-500">সক্রিয় দিন</p>
+                    <p class="font-num text-2xl font-bold text-emerald-600 mt-1">${activeDaysCount}/${keys.length}</p>
+                </div>
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+                    <p class="text-xs text-slate-500">বর্তমান স্ট্রিক</p>
+                    <p class="font-num text-2xl font-bold text-amber-500 mt-1">${globalStreak} দিন</p>
+                </div>
+            `;
+
+            // 2. Special Dedicated Report: দৈনন্দিন শৃঙ্খলা ও সুন্নাহ জীবনযাপন
+            const sunnahHabits = activeHabits.filter(h => h.category === 'sunnah');
+            let sunnahDoneTotal = 0;
+            sunnahHabits.forEach(sh => {
+                keys.forEach(k => {
+                    if (getDayLog(k).habits.includes(sh.id)) sunnahDoneTotal++;
+                });
+            });
+            const sunnahPossible = sunnahHabits.length * keys.length;
+            const sunnahPercent = sunnahPossible === 0 ? 0 : Math.round((sunnahDoneTotal / sunnahPossible) * 100);
+            const sunnahStreak = calculateCategoryStreak('sunnah');
+
+            document.getElementById('sunnah-report-percent').textContent = `${sunnahPercent}%`;
+            document.getElementById('sunnah-report-streak').textContent = `সুন্নাহ স্ট্রিক: ${sunnahStreak} দিন`;
+            document.getElementById('sunnah-report-bar').style.width = `${sunnahPercent}%`;
+
+            const sunnahBreakdown = document.getElementById('sunnah-habits-breakdown');
+            if (sunnahHabits.length === 0) {
+                sunnahBreakdown.innerHTML = `<p class="text-kahf-200 col-span-2">আমল লাইব্রেরি থেকে সুন্নাহ জীবনযাপনের আমলগুলো যুক্ত করুন।</p>`;
+            } else {
+                sunnahBreakdown.innerHTML = sunnahHabits.map(sh => {
+                    let count = 0;
+                    keys.forEach(k => { if (getDayLog(k).habits.includes(sh.id)) count++; });
+                    return `
+                        <div class="bg-white/10 rounded-xl p-2.5 flex items-center justify-between gap-2">
+                            <span class="truncate text-kahf-100">${sh.title}</span>
+                            <span class="font-num font-bold text-gold-400 shrink-0">${count}/${keys.length} দিন</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // 3. Category-wise Reports & Streaks
+            const catList = document.getElementById('category-reports-list');
+            catList.innerHTML = appState.categories.map(cat => {
+                const cHabits = activeHabits.filter(h => h.category === cat.id);
+                if (cHabits.length === 0) return '';
+                let cDone = 0;
+                cHabits.forEach(h => {
+                    keys.forEach(k => { if (getDayLog(k).habits.includes(h.id)) cDone++; });
+                });
+                const cPct = Math.round((cDone / (cHabits.length * keys.length)) * 100);
+                const cStreak = calculateCategoryStreak(cat.id);
+
+                return `
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between text-xs sm:text-sm">
+                            <span class="font-semibold text-slate-800 dark:text-slate-100">${cat.name}</span>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="text-xs text-amber-600 dark:text-amber-400 font-bold"><i class="ph-fill ph-fire"></i> ${cStreak} দিন</span>
+                                <span class="font-num font-bold text-kahf-600 dark:text-kahf-400">${cPct}%</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div class="bg-kahf-600 h-full rounded-full transition-all duration-500" style="width: ${cPct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 4. Individual Habit Reports & Streaks
+            const hList = document.getElementById('habit-reports-list');
+            hList.innerHTML = activeHabits.map(h => {
+                let doneDays = 0;
+                keys.forEach(k => { if (getDayLog(k).habits.includes(h.id)) doneDays++; });
+                const hPct = Math.round((doneDays / keys.length) * 100);
+                const hStreak = calculateHabitStreak(h.id);
+
+                return `
+                    <div class="py-3 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="font-semibold text-xs sm:text-sm text-slate-800 dark:text-slate-100 truncate">${h.title}</p>
+                            <p class="text-[11px] text-slate-500">সম্পন্ন: ${doneDays}/${keys.length} দিন (${hPct}%)</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 text-xs font-bold shrink-0">
+                            <i class="ph-fill ph-fire"></i>
+                            <span>${hStreak} দিন</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 10. NAVIGATION, THEME & TOAST
+        // ==========================================
+        function switchTab(tab) {
+            ['tracker', 'calendar', 'reports'].forEach(t => {
+                const view = document.getElementById(`view-${t}`);
+                const nav = document.getElementById(`nav-${t}`);
+                if (t === tab) {
+                    view.classList.remove('hidden');
+                    if (nav) nav.className = 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-kahf-600 dark:text-kahf-400 font-bold';
+                } else {
+                    view.classList.add('hidden');
+                    if (nav) nav.className = 'nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-kahf-600';
+                }
+            });
+
+            if (tab === 'tracker') renderTrackerView();
+            if (tab === 'calendar') renderCalendar();
+            if (tab === 'reports') renderReportsView();
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const btn = document.getElementById('theme-btn');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                appState.theme = 'light';
+                btn.innerHTML = '<i class="ph-fill ph-moon text-lg"></i>';
+            } else {
+                html.classList.add('dark');
+                appState.theme = 'dark';
+                btn.innerHTML = '<i class="ph-fill ph-sun text-lg text-gold-400"></i>';
+            }
+            saveState();
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2400);
+        }
+
+        // ==========================================
+        // 11. BOOTSTRAP APP
+        // ==========================================
+        window.onload = function () {
+            loadState();
+            if (appState.theme === 'dark') {
+                document.getElementById('theme-btn').innerHTML = '<i class="ph-fill ph-sun text-lg text-gold-400"></i>';
+            }
+            updateHeaderDates();
+            renderTrackerView();
+            startTaskMonitor();
+            checkFridayNotification();
+        };
+    </script>
+</body>
+</html>
